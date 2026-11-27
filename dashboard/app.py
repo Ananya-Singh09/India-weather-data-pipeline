@@ -62,7 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", f"{content_type}; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
+
+    def do_HEAD(self):  # noqa: N802 (uptime checkers send HEAD requests)
+        self.do_GET()
 
     def do_GET(self):  # noqa: N802 (http.server naming)
         path = self.path.split("?")[0]

@@ -4,7 +4,7 @@ An automated ETL pipeline that collects daily weather and air-quality data for 8
 
 **Stack:** Python, Pandas, SQL (SQLite), Requests, Pytest, GitHub Actions, Render
 
-**Live dashboard:** link coming after the first Render deploy
+**Live dashboard:** [india-weather-dashboard.onrender.com](https://india-weather-dashboard.onrender.com) (free tier: the first load after a quiet spell can take up to a minute)
 
 ## Architecture
 
