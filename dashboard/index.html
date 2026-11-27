@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Weather &amp; Air Quality Pipeline</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e6e5e0; --accent:#2f6f5e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding: 32px 24px 8px; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0; font-size: 14px; }
+  .sub a { color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .Good{background:#e3f4e1;color:#1f6b2a} .Satisfactory{background:#eef5d8;color:#56661a}
+  .Moderate{background:#fbf0d0;color:#7a5a00} .Poor{background:#fbe3d3;color:#8a3d12}
+  .Very\ Poor{background:#f8d7d7;color:#8e1f1f} .Severe{background:#e9d5ef;color:#5b1d70}
+  .empty { color: var(--muted); padding: 24px 0; text-align: center; }
+  .ok { color:#1f6b2a; font-weight:600 } .failed { color:#8e1f1f; font-weight:600 }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  .flow span.step { background:#eef3f1; color:var(--accent); padding:4px 10px; border-radius:6px; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>India Weather &amp; Air Quality</h1>
+  <p class="sub">Daily data for 8 cities, collected by an automated ETL pipeline ·
+    <a href="https://github.com/Ananya-Singh09/India-weather-data-pipeline">source on GitHub</a></p>
+</header>
+<main>
+  <div class="card">
+    <div class="flow">
+      <span class="step">Extract</span>→ Open-Meteo APIs →
+      <span class="step">Transform</span>→ Pandas →
+      <span class="step">Validate</span>→ quality checks →
+      <span class="step">Load</span>→ SQLite star schema →
+      <span class="step">Serve</span>this dashboard · runs daily at 07:00 IST
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="latest-title">Latest complete day</h2>
+    <div id="latest"><div class="empty">Loading…</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>PM2.5 daily average (µg/m³)</h2><canvas id="pm"></canvas></div>
+    <div class="card"><h2>Max temperature (°C)</h2><canvas id="temp"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>Recent pipeline runs</h2>
+    <div id="runs"><div class="empty">Loading…</div></div>
+  </div>
+</main>
+<script>
+const fmt = v => v === null || v === undefined ? "–" : Number(v).toFixed(1);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COLORS = ["#2f6f5e","#c0612b","#3b6fb6","#9b4f96","#b8962e","#4f9a8f","#a33b3b","#6b6b66"];
+
+async function getJSON(url) { const r = await fetch(url); return r.json(); }
+
+function renderLatest(rows) {
+  const el = document.getElementById("latest");
+  if (!rows.length) { el.innerHTML = '<div class="empty">No data yet — the first pipeline run will fill this in.</div>'; return; }
+  document.getElementById("latest-title").textContent = "Latest complete day: " + rows[0].date + " (most polluted first)";
+  el.innerHTML = `<table><thead><tr><th>City</th><th>State</th><th>PM2.5 avg</th><th>AQI (PM2.5)</th>
+    <th>Max °C</th><th>Min °C</th><th>Rain mm</th><th>Wind km/h</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.city)}</td><td>${esc(r.state)}</td><td class="num">${fmt(r.pm25_avg)}</td>
+      <td>${r.aqi_category ? `<span class="pill ${esc(r.aqi_category)}">${esc(r.aqi_category)}</span>` : "–"}</td>
+      <td class="num">${fmt(r.temp_max_c)}</td><td class="num">${fmt(r.temp_min_c)}</td>
+      <td class="num">${fmt(r.precipitation_mm)}</td><td class="num">${fmt(r.wind_max_kmh)}</td></tr>`).join("") +
+    "</tbody></table>";
+}
+
+function lineChart(id, rows, field) {
+  const dates = [...new Set(rows.map(r => r.date))];
+  const cities = [...new Set(rows.map(r => r.city))];
+  const datasets = cities.map((c, i) => ({
+    label: c, borderColor: COLORS[i % COLORS.length], backgroundColor: COLORS[i % COLORS.length],
+    borderWidth: 2, pointRadius: 2, tension: .25, spanGaps: true,
+    data: dates.map(d => { const r = rows.find(x => x.city === c && x.date === d); return r ? r[field] : null; })
+  }));
+  new Chart(document.getElementById(id), {
+    type: "line", data: { labels: dates, datasets },
+    options: { plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } },
+               scales: { y: { beginAtZero: field === "pm25_avg" } } }
+  });
+}
+
+function renderRuns(rows) {
+  const el = document.getElementById("runs");
+  if (!rows.length) { el.innerHTML = '<div class="empty">No runs recorded yet.</div>'; return; }
+  el.innerHTML = `<table><thead><tr><th>Run</th><th>Started (UTC)</th><th>Status</th><th>Rows loaded</th><th>Message</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>#${r.run_id}</td><td>${esc(r.started_at)}</td>
+      <td class="${r.status === "success" ? "ok" : "failed"}">${esc(r.status)}</td>
+      <td class="num">${r.rows_loaded ?? "–"}</td><td>${esc(r.message || "")}</td></tr>`).join("") + "</tbody></table>";
+}
+
+(async () => {
+  const [latest, history, runs] = await Promise.all([getJSON("/api/latest"), getJSON("/api/history"), getJSON("/api/runs")]);
+  renderLatest(latest);
+  renderRuns(runs);
+  if (history.length) { lineChart("pm", history, "pm25_avg"); lineChart("temp", history, "temp_max_c"); }
+})();
+</script>
+</body>
+</html>

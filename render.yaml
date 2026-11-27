@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: india-weather-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m dashboard.app
+    healthCheckPath: /healthz
+    autoDeploy: true   # every daily data commit from GitHub Actions redeploys with fresh data
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
