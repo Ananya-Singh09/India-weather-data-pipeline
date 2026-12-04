@@ -1,11 +1,19 @@
 date,city,state,temp_max_c,temp_min_c,precipitation_mm,wind_max_kmh,pm25_avg,pm25_max,pm10_avg,aqi_category
-2026-12-02,Bengaluru,Karnataka,28.3,18.5,0.5,14.8,8.83,23.1,9.86,Good
+2026-12-03,Bengaluru,Karnataka,28.0,18.3,0.0,15.4,8.38,13.2,10.38,Good
+2026-12-03,Chennai,Tamil Nadu,29.7,25.9,0.4,20.2,15.9,19.2,23.66,Good
+2026-12-03,Delhi,Delhi,22.7,13.2,0.0,4.3,153.33,212.8,155.98,Very Poor
+2026-12-03,Hyderabad,Telangana,28.9,20.6,0.2,10.6,18.88,28.0,21.79,Good
+2026-12-03,Kolkata,West Bengal,26.7,17.1,0.0,10.2,133.69,192.8,136.17,Very Poor
+2026-12-03,Lucknow,Uttar Pradesh,23.8,13.7,0.0,6.6,175.71,273.8,180.05,Very Poor
+2026-12-03,Mathura,Uttar Pradesh,23.3,11.7,0.0,5.5,176.82,241.2,178.29,Very Poor
+2026-12-03,Mumbai,Maharashtra,33.5,21.7,0.0,12.6,53.81,92.7,54.99,Satisfactory
+2026-12-02,Bengaluru,Karnataka,28.3,18.5,0.5,15.0,8.83,23.1,9.86,Good
 2026-12-02,Chennai,Tamil Nadu,29.8,24.6,1.6,18.3,9.06,13.0,14.37,Good
 2026-12-02,Delhi,Delhi,22.7,12.7,0.0,5.1,178.13,229.1,180.58,Very Poor
-2026-12-02,Hyderabad,Telangana,27.1,18.4,0.0,10.8,30.39,52.2,31.4,Satisfactory
+2026-12-02,Hyderabad,Telangana,27.1,18.4,0.0,11.4,30.39,52.2,31.4,Satisfactory
 2026-12-02,Kolkata,West Bengal,27.7,19.4,0.0,11.6,74.15,129.9,75.25,Moderate
 2026-12-02,Lucknow,Uttar Pradesh,24.1,13.8,0.0,4.4,212.92,317.6,219.09,Very Poor
-2026-12-02,Mathura,Uttar Pradesh,23.4,12.1,0.0,6.1,181.48,239.3,183.43,Very Poor
+2026-12-02,Mathura,Uttar Pradesh,23.4,12.1,0.0,5.6,181.48,239.3,183.43,Very Poor
 2026-12-02,Mumbai,Maharashtra,32.8,22.9,0.0,11.2,67.2,89.6,68.48,Moderate
 2026-12-01,Bengaluru,Karnataka,27.3,16.4,0.0,12.6,23.67,41.0,25.17,Good
 2026-12-01,Chennai,Tamil Nadu,29.1,24.4,2.0,21.1,9.2,15.2,13.1,Good
