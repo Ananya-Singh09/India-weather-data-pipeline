@@ -1,4 +1,12 @@
 date,city,state,temp_max_c,temp_min_c,precipitation_mm,wind_max_kmh,pm25_avg,pm25_max,pm10_avg,aqi_category
+2026-12-10,Bengaluru,Karnataka,28.2,15.5,0.0,13.4,28.36,42.0,30.79,Good
+2026-12-10,Chennai,Tamil Nadu,29.3,24.3,0.0,15.1,38.77,42.7,46.28,Satisfactory
+2026-12-10,Delhi,Delhi,24.0,13.2,0.0,7.4,65.32,93.8,75.6,Moderate
+2026-12-10,Hyderabad,Telangana,30.5,19.2,0.0,8.7,47.38,78.0,49.49,Satisfactory
+2026-12-10,Kolkata,West Bengal,27.5,17.1,0.0,7.0,118.68,173.7,122.17,Poor
+2026-12-10,Lucknow,Uttar Pradesh,25.4,13.5,0.0,5.3,81.75,176.0,86.44,Moderate
+2026-12-10,Mathura,Uttar Pradesh,24.8,13.3,0.0,8.7,75.81,94.5,79.31,Moderate
+2026-12-10,Mumbai,Maharashtra,32.7,22.9,0.0,12.1,54.75,74.0,59.07,Satisfactory
 2026-12-09,Bengaluru,Karnataka,28.9,16.1,0.0,14.2,29.22,46.2,31.47,Good
 2026-12-09,Chennai,Tamil Nadu,29.7,24.6,0.0,16.3,39.11,44.4,47.15,Satisfactory
 2026-12-09,Delhi,Delhi,23.3,12.5,0.0,8.8,49.97,65.7,50.85,Satisfactory
