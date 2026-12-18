@@ -1,4 +1,12 @@
 date,city,state,temp_max_c,temp_min_c,precipitation_mm,wind_max_kmh,pm25_avg,pm25_max,pm10_avg,aqi_category
+2026-12-17,Bengaluru,Karnataka,29.0,17.0,0.0,10.5,21.77,31.9,24.45,Good
+2026-12-17,Chennai,Tamil Nadu,30.3,23.3,0.1,11.4,38.21,48.5,47.08,Satisfactory
+2026-12-17,Delhi,Delhi,19.1,8.6,0.0,8.6,150.07,234.2,152.67,Very Poor
+2026-12-17,Hyderabad,Telangana,30.8,19.7,0.0,11.5,43.69,60.5,47.5,Satisfactory
+2026-12-17,Kolkata,West Bengal,23.0,12.9,0.0,5.4,135.98,197.0,138.58,Very Poor
+2026-12-17,Lucknow,Uttar Pradesh,19.9,9.2,0.0,9.8,149.29,239.3,152.87,Very Poor
+2026-12-17,Mathura,Uttar Pradesh,20.1,7.7,0.0,9.4,170.35,252.4,174.11,Very Poor
+2026-12-17,Mumbai,Maharashtra,30.8,19.7,0.0,14.4,69.91,97.6,75.57,Moderate
 2026-12-16,Bengaluru,Karnataka,28.4,19.9,0.0,12.5,24.28,36.7,26.76,Good
 2026-12-16,Chennai,Tamil Nadu,28.9,24.4,0.9,16.7,15.2,25.6,21.29,Good
 2026-12-16,Delhi,Delhi,19.4,9.4,0.0,5.9,134.35,221.2,137.71,Very Poor
