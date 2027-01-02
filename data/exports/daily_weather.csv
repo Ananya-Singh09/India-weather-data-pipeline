@@ -1,4 +1,12 @@
 date,city,state,temp_max_c,temp_min_c,precipitation_mm,wind_max_kmh,pm25_avg,pm25_max,pm10_avg,aqi_category
+2027-01-01,Bengaluru,Karnataka,28.3,17.0,0.0,14.1,26.62,34.0,28.27,Good
+2027-01-01,Chennai,Tamil Nadu,28.8,24.4,0.2,16.1,56.24,70.3,64.57,Satisfactory
+2027-01-01,Delhi,Delhi,19.0,7.8,0.0,9.8,82.89,107.6,84.74,Moderate
+2027-01-01,Hyderabad,Telangana,28.9,20.0,0.0,10.5,45.86,69.8,47.69,Satisfactory
+2027-01-01,Kolkata,West Bengal,22.9,15.7,0.0,9.0,119.27,196.5,121.61,Poor
+2027-01-01,Lucknow,Uttar Pradesh,20.2,9.1,0.0,10.1,84.17,94.3,84.9,Moderate
+2027-01-01,Mathura,Uttar Pradesh,19.1,7.1,0.0,10.7,58.77,79.6,60.08,Satisfactory
+2027-01-01,Mumbai,Maharashtra,33.8,23.1,0.0,14.1,81.67,97.8,83.2,Moderate
 2026-12-31,Bengaluru,Karnataka,28.8,18.3,0.0,16.1,10.2,15.7,12.06,Good
 2026-12-31,Chennai,Tamil Nadu,29.0,24.9,0.3,18.0,19.47,35.4,25.17,Good
 2026-12-31,Delhi,Delhi,17.0,7.9,0.0,9.9,67.68,83.6,68.79,Moderate
